@@ -1,2 +1,2 @@
-# 74.1
-- Notes wouldn't save if they contained `'`. This should now be fixed.
+# 74.2
+- Add listing of workshops allocated to a person as an instructor or a helper for the current academic year (i.e. starting YYYY-09-01)

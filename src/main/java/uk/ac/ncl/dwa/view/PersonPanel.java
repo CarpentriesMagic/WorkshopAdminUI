@@ -11,6 +11,22 @@ import static uk.ac.ncl.dwa.view.FocusUtils.lastRow;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Swing panel for displaying, editing, and maintaining person records.
+ *
+ * Provides a table-based view of people alongside a read-only text area used to show calculated status information. The
+ * panel includes controls for saving changed records, adding new records, deleting the selected record, and calculating
+ * instructor and helper totals from a specified start date.
+ *
+ * User actions are handled by the panel through the {@link ActionListener} interface. Save operations persist newly
+ * added and updated people through the table model's backing collection. Add operations append a new blank person record,
+ * delete operations remove the currently selected table row, and total calculations populate the text area with aggregate
+ * instructor and helper status information.
+ *
+ * @see JPanel
+ * @see ActionListener
+ * @see PersonTable
+ */
 public class PersonPanel extends JPanel implements ActionListener {
     Logger logger = LoggerFactory.getLogger(PersonPanel.class);
     JTextArea textArea = new JTextArea();
@@ -40,7 +56,8 @@ public class PersonPanel extends JPanel implements ActionListener {
         JLabel lbl_startdate = new JLabel("Start Date");
         JButton btn_calcTotals = new JButton("Calculate Totals");
         btn_calcTotals.addActionListener(this);
-        btn_calcTotals.setToolTipText("Calculate the number of times this person acted as a \nhelper and an instructor, start from the slug (date) specified.");
+        btn_calcTotals.setToolTipText("<html>Calculate the number of times this person acted as a <br>" +
+                "helper and an instructor, start from the slug (date) specified.</html>");
         btn_save.addActionListener(this);
         btn_add.addActionListener(this);
         btn_del.addActionListener(this);

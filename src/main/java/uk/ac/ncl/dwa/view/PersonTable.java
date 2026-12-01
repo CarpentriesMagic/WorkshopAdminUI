@@ -9,8 +9,8 @@ import javax.swing.event.ListSelectionListener;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;import java.util.List;
-import static uk.ac.ncl.dwa.database.SpecificQueriesHelper.getPersonHelperStatus;
-import static uk.ac.ncl.dwa.database.SpecificQueriesHelper.getPersonInstructorStatus;
+
+import static uk.ac.ncl.dwa.database.SpecificQueriesHelper.*;
 
 public class PersonTable extends JTable implements Serializable, ListSelectionListener {
     @Serial
@@ -54,10 +54,12 @@ public class PersonTable extends JTable implements Serializable, ListSelectionLi
         } else {
             String person_id = personTableModel.getValueAt(getSelectedRow(), 0).toString();
             StringBuilder sb = new StringBuilder();
+            sb.append("Workshop allocations for ").append(person_id).append(" for academic year ").append(startslug).append("\n\n");
             sb.append("Acting as instructor: ").append(getPersonInstructorStatus(person_id, startslug, ""));
             sb.append("\n");
             sb.append("Acting as helper: ").append(getPersonHelperStatus(person_id, startslug, ""));
-            sb.append("\n");
+            sb.append("\n\n");
+            sb.append("Workshops worked on: \n").append(getWorkshopsByPerson(person_id, startslug, ""));
             textArea.setText(sb.toString());
         }
     }

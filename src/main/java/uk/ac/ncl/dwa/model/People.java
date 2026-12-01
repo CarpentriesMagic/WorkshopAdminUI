@@ -10,6 +10,15 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Mutable collection of {@link Person} records loaded from and persisted to the
+ * {@code people} database table.
+ *
+ * The collection is initialised from the database when constructed. Additional
+ * helper methods provide table metadata, insertion, update, deletion, and
+ * filtered selection of people records. Database operations are delegated to the
+ * configured {@link DBHandler} instance.
+ */
 public class People extends ArrayList<Person> {
     @Serial
     private static final long serialVersionUID = 1L;

@@ -3,6 +3,19 @@ package uk.ac.ncl.dwa.model;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Represents a person record in the application's model layer.
+ *
+ * Stores the data required to display and persist a person, together with
+ * record state used to determine whether the instance is new, updated, or
+ * saved. The original identifier may be retained as a key so updates can be
+ * applied even if the visible identifier changes.
+ *
+ * Status values are:
+ * u - updated record
+ * n - new record
+ * s - saved record
+ */
 public class Person {
     private final Logger logger = LoggerFactory.getLogger(getClass());
     public static final String[] columnNames = {"Person_id", "title", "first name", "last name", "Certified", "Email"};

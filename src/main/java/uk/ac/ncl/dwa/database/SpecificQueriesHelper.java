@@ -119,6 +119,36 @@ public class SpecificQueriesHelper {
         return (String) c.get("count");
     }
 
+    public static String getWorkshopsByPerson(String person_id, String start_date, String end_date) {
+        String[] columnNames = new String[]{"title", "slug", "startdate", "enddate", "room_id"};
+        String sql = "select title, w.slug, startdate, enddate, room_id " +
+                "from instructors i join workshops w on i.slug = w.slug " +
+                "where i.person_id = \"" + person_id + "\";\n";
+        logger.info(sql);
+        List<Object> workshops = DBHandler.getInstance().query(sql, columnNames);
+        StringBuilder sb = new StringBuilder();
+        sb.append("Instructor: \n");
+        workshops.forEach(record -> {
+            HashMap<String, Object> r = (HashMap<String, Object>) record;
+            sb.append(r.get("slug")).append("\t").append(r.get("title")).append("\t")
+                    .append(r.get("slug")).append("\t").append(r.get("startdate")).append("\t")
+                    .append(r.get("enddate")).append("\t").append(r.get("room_id")).append("\n");
+        });
+        sql = "select title, w.slug, startdate, enddate, room_id " +
+                "from helpers h join workshops w on h.slug = w.slug " +
+                "where h.person_id = \"" + person_id + "\";\n";
+        logger.info(sql);
+        workshops = DBHandler.getInstance().query(sql, columnNames);
+        sb.append("\nHelper: \n");
+        workshops.forEach(record -> {
+            HashMap<String, Object> r = (HashMap<String, Object>) record;
+            sb.append(r.get("slug")).append("\t").append(r.get("title")).append("\t")
+                    .append(r.get("slug")).append("\t").append(r.get("startdate")).append("\t")
+                    .append(r.get("enddate")).append("\t").append(r.get("room_id")).append("\n");
+        });
+        return sb.toString();
+    }
+
     public static String getAllStatus(String table, String start_date, String end_date) {
         String[] columnNames = new String[]{"title", "firstname", "lastname", "email", "count"};
         String sql = "select count(case when  i.slug > \"" + start_date + "\" then 1 end) as count, p.title as title, p.firstname as firstname, p.lastname as lastname, p.email from "
