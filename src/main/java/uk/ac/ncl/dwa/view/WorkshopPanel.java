@@ -20,7 +20,8 @@ import java.awt.event.ActionListener;
 import java.io.*;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.util.Arrays;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 import static uk.ac.ncl.dwa.controller.github.GitHubActions.*;
 
@@ -36,8 +37,11 @@ public class WorkshopPanel extends JPanel implements ActionListener, HyperlinkLi
     private boolean workshopOrder = true;
     private final JFrame mainFrame =
             (JFrame) SwingUtilities.getWindowAncestor(this);
+    private Settings settings;
+
     public WorkshopPanel(Settings settings) {
         super();
+        this.settings = settings;
         workshopEntryTextArea.setContentType("text/html");
         workshopEntryTextArea.addHyperlinkListener(this);
         workshopTable = new WorkshopTable(workshopEntryTextArea, settings);
@@ -348,17 +352,22 @@ public class WorkshopPanel extends JPanel implements ActionListener, HyperlinkLi
                             PrintWriter writer = new PrintWriter(new FileWriter("events.csv", true));
                             for (int rowIndex : selectedRows) {
                                 String date = (String) workshopTable.getValueAt(rowIndex, 2);
+                                LocalDate localDate = LocalDate.parse(date);
+                                DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+                                String outputString = localDate.format(outputFormatter);
                                 String title = (String) workshopTable.getValueAt(rowIndex, 1);
                                 String location = (String) workshopTable.getValueAt(rowIndex, 6);
                                 String file = (String) workshopTable.getValueAt(rowIndex, 18);
+                                String pretix_url = settings.getHashMap().get("pretix_shop");
                                 Scanner sc = new Scanner(new File("descriptions/" + file + ".txt"));
                                 StringBuilder description = new StringBuilder();
                                 while (sc.hasNextLine()) {
                                     description.append(sc.nextLine().trim());
                                 }
                                 String slug = (String) workshopTable.getValueAt(rowIndex, 0);
-                                writer.println(date + ", Training, " + title + ", " + "\"" + description + "\", " + location
-                                        + ", not yet available, " + "https://nclrse-training.github.io/" + slug + "/");
+                                pretix_url = pretix_url.replace("<slug>", slug);
+                                writer.println("\"" + outputString + "\"" + ", \"Training\", \"" + title + "\", " + "\"" + description + "\", \"" + location + "\""
+                                        + ", \"" + pretix_url + "\", " + "\"https://nclrse-training.github.io/" + slug + "/\"");
                             }
                             writer.flush();
                             writer.close();
